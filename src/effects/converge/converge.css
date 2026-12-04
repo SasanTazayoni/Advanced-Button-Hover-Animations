@@ -7,49 +7,81 @@
   z-index: 1;
 }
 
-.circular-span {
+@property --mid-alpha {
+  syntax: "<number>";
+  initial-value: 0.75;
+  inherits: false;
+}
+
+@property --edge-alpha {
+  syntax: "<number>";
+  initial-value: 0.25;
+  inherits: false;
+}
+
+.converge-rect {
   position: absolute;
-  top: calc(50% - 10px);
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #ff0;
+  top: 0;
+  width: 25%;
+  height: 100%;
+  background: radial-gradient(
+    ellipse at center,
+    #ff0 0%,
+    rgba(255, 255, 0, var(--mid-alpha)) 45%,
+    rgba(255, 255, 0, var(--edge-alpha)) 100%
+  );
+  box-shadow: 0 0 0.4em rgba(255, 255, 0, 0.6);
   opacity: 0;
-  filter: blur(5px);
   z-index: -1;
   pointer-events: none;
+  transform: translateY(calc(var(--side) * var(--dir, -1) * 100%))
+    rotate(calc(var(--dir, -1) * -90deg));
   transition:
     transform 0.3s ease,
-    opacity 0.3s ease;
+    opacity 0.3s ease,
+    --mid-alpha 0.3s ease,
+    --edge-alpha 0.3s ease;
 }
 
-.circular-span[data-span-id="1"] {
+.converge-rect[data-span-id="1"] {
   left: 0;
-  transform-origin: calc(var(--button-width) / 2) 10px;
-  transform: rotate(-90deg);
+  --side: 1;
 }
 
-.circular-span[data-span-id="2"] {
-  right: 25%;
-  transform-origin: calc(20px - var(--button-width) / 4) 10px;
-  transform: rotate(90deg);
+.converge-rect[data-span-id="2"] {
+  left: 50%;
+  --side: 1;
 }
 
-.circular-span[data-span-id="3"] {
+.converge-rect[data-span-id="3"] {
   left: 25%;
-  transform-origin: calc(var(--button-width) / 4) 10px;
-  transform: rotate(90deg);
+  --side: -1;
 }
 
-.circular-span[data-span-id="4"] {
-  right: 0;
-  transform-origin: calc(20px - var(--button-width) / 2) 10px;
-  transform: rotate(-90deg);
+.converge-rect[data-span-id="4"] {
+  left: 75%;
+  --side: -1;
 }
 
-.converge-button:hover .circular-span {
-  transform: rotate(0deg);
+.converge-button.converge-exit .converge-rect {
+  transform: translateY(calc(var(--side) * var(--dir, -1) * -100%))
+    rotate(calc(var(--dir, -1) * 90deg));
+}
+
+.converge-button.converge-active .converge-rect {
+  transform: translateY(0) rotate(0deg);
   opacity: 1;
+  --mid-alpha: 1;
+  --edge-alpha: 0.85;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease,
+    --mid-alpha 0.3s ease 0.3s,
+    --edge-alpha 0.3s ease 0.3s;
+}
+
+.converge-button.converge-reset .converge-rect {
+  transition: none;
 }
 
 .converge-button:hover {
@@ -63,7 +95,6 @@
     color: #ff0;
   }
   100% {
-    background: #ff0;
     border: 2px solid black;
     color: black;
   }

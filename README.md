@@ -233,21 +233,25 @@ With its satisfying, low-resolution aesthetic and dynamic interaction, the Pixel
 
 **Difficulty to re-establish:** Moderate
 
-The Converge button introduces a dynamic and visually captivating hover effect where multiple circles sweep inward across the button surface. Upon hovering, four circular elements arc in from outside the button along quarter-circle paths, gradually increasing in opacity. This creates a sense of motion, as if the circles are sweeping in to transform the button’s background.
+The Converge button introduces a directional hover effect where four glowing rectangles slide and rotate in from above and below to fill the button. Each rectangle spans the full height of the button and a quarter of its width, so together they tile the entire surface. Like the Fusion button, the direction of the effect depends on which side the cursor enters from.
 
 #### How it works
 
-- **Hover Interaction & Circle Movement:** When the user hovers over the button, four circles rotate in along arc paths using CSS `transform: rotate()`. Each circle shares a common `transform-origin` set to the button’s centre point, so rotating from `±90deg` to `0deg` sweeps each circle inward along a quarter-circle arc. Two circles begin above the button’s visible area and two begin below, each sweeping to a distinct resting position distributed across the button. Their opacity transitions from 0 to 1 during the arc, adding to the effect’s dynamic feel.
-- **Button Background Colour:** As the hover effect completes and the circles settle into position, the button’s background colour transitions while the text and border colours invert. This smooth transition suggests that the circles are dissolving to transform the button’s background, providing satisfying visual feedback.
-- **Mouse Leave Behaviour:** When the cursor leaves the button, the circles fade out and return to their rotated starting positions, reversing the arc. The background colour reverts to its initial state.
+- **Rectangle Layout:** Four rectangles are generated in TypeScript and positioned side by side at `0%`, `25%`, `50%` and `75%` of the button's width, each `25%` wide and `100%` tall. All sizes are relative, so the effect scales with the button.
+- **Directional Entry:** On `mouseenter`, the cursor's position is compared with the button's horizontal centre. Entering from the left sets a `--dir` custom property to `-1`, and entering from the right sets it to `1`. While `--dir` is updated, transitions are briefly disabled so the rectangles move to their new starting positions invisibly.
+- **Slide & Rotate:** Each rectangle rests just outside the button (hidden by `overflow: hidden`), turned 90° on its side. Neighbouring rectangles alternate between starting above and below the button, controlled by a per-rectangle `--side` value multiplied by `--dir`. When the hover begins, they slide in with `translateY()` while rotating upright with `rotate()`, all turning in the same direction: clockwise when entering from the right, anticlockwise from the left.
+- **Strengthening Gradient:** Each rectangle is filled with a yellow radial gradient. Its opacity stops are registered with `@property` as animatable numbers, so once the rectangles land, a delayed transition strengthens the gradient towards solid yellow.
+- **Text & Border Colour:** As the rectangles settle, the text and border transition from yellow to black, staying readable against the yellow fill.
+- **Mouse Leave Behaviour:** Rather than reversing, the rectangles continue in the same direction, sliding and rotating out through the opposite edge. Once the exit `transitionend` fires, transitions are briefly disabled and the rectangles snap back to their starting positions unseen. If the cursor re-enters mid-exit, the rectangles simply sweep back in from wherever they are.
 
 #### Customisation
 
-- **Circle Size & Speed:** The size of the circles and the speed of their movement can be adjusted to achieve different effects. Larger circles or slower speeds create a more dramatic effect, while smaller circles or faster transitions create a quicker, more subtle feel.
-- **Colour & Opacity:** The colour and background of the circles can be customised by changing the respective properties. This allows the button's visual appearance to be matched with a site’s colour scheme or branding.
-- **Circle Transition Timing:** The timing of the transition for each circle is set to 0.3s, but this can be adjusted to control how fast or slow the circles move and change opacity. This gives full control over the animation's pacing.
+- **Rotation & Slide Distance:** The starting rotation (`90deg`) and slide distance (`100%`) can be adjusted to create a more dramatic or more subtle entry.
+- **Gradient Strength:** The `--mid-alpha` and `--edge-alpha` values control how strong the gradient is during the motion and after the rectangles land. Higher values produce a more solid fill, while lower values keep a softer glow.
+- **Colour:** The gradient colour, glow and text colours can be changed to match a site's colour scheme or branding.
+- **Transition Timing:** The movement and gradient transitions each last 0.3s, with the gradient delayed until the movement finishes. These can be adjusted to control the pacing of the animation.
 
-The Converge button offers a visually engaging hover effect, where circles appear to dissolve into the button's background, creating a captivating interactive experience. The combination of smooth transitions, fading circles, and background colour change makes this button a striking addition to any interface, perfect for drawing attention and providing intuitive feedback to users.
+The Converge button offers an energetic, directional hover effect, where alternating rectangles sweep in from opposite edges and lock together into a glowing panel. The combination of sliding, rotating motion and a strengthening gradient makes this button a striking addition to any interface, providing responsive and intuitive feedback to users.
 
 ---
 
