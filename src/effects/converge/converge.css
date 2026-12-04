@@ -72,7 +72,7 @@
   transform: translateY(0) rotate(0deg);
   opacity: 1;
   --mid-alpha: 1;
-  --edge-alpha: 0.85;
+  --edge-alpha: 0.9;
   transition:
     transform 0.3s ease,
     opacity 0.3s ease,
